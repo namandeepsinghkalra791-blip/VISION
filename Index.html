@@ -1,1 +1,74 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020817">
+<title>V.I.S.I.O.N.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020817;color:#eafaff;font-family:Arial,sans-serif;text-align:center;padding:25px 18px}
+h1{letter-spacing:7px;color:#75eaff}
+.status{color:#54e9bb;font-size:12px;letter-spacing:3px}
+.orb{width:190px;height:190px;border-radius:50%;margin:55px auto 30px;background:radial-gradient(circle at 35% 30%,white,#63eaff 12%,#1685ff 48%,#061c50 80%);box-shadow:0 0 35px #19aaff,0 0 90px #087aff;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 60px #39dfff,0 0 120px #087aff}}
+h2{letter-spacing:5px;font-size:30px}
+.panel{background:#081a30;border:1px solid #17466b;border-radius:18px;padding:18px;margin-top:25px;text-align:left}
+#messages{height:170px;overflow:auto;color:#bdeaff;font-size:14px}
+input{width:100%;padding:16px;border:1px solid #245579;border-radius:12px;background:#061326;color:white;font-size:16px}
+button{border:0;border-radius:12px;padding:15px;background:#087de5;color:white;font-weight:bold;font-size:15px;margin-top:12px}
+.controls{display:flex;gap:10px}
+.controls button{flex:1}
+.small{color:#7699b7;font-size:11px;text-align:center;margin-top:25px}
+</style>
+</head>
+<body>
+<h1>V.I.S.I.O.N.</h1>
+<div class="status">● SYSTEM INTERFACE ONLINE</div>
+<div class="orb" id="orb"></div>
+<h2>VISION</h2>
+<p>VIRTUAL INTELLIGENCE SYSTEM</p>
+
+<div class="panel">
+<strong>COMMAND CONSOLE</strong>
+<div id="messages">VISION interface ready. Awaiting command.</div>
+<input id="command" placeholder="Type your command...">
+<div class="controls">
+<button onclick="send()">SEND</button>
+<button onclick="listen()">🎙 SPEAK</button>
+</div>
+</div>
+
+<p class="small">VOICE INTERFACE DEMO · AI CONNECTION PENDING</p>
+
+<script>
+function send(){
+ let input=document.getElementById('command');
+ let msg=input.value.trim();
+ if(!msg)return;
+ let box=document.getElementById('messages');
+ box.innerHTML+='<p><b>YOU:</b> '+safe(msg)+'</p>';
+ box.innerHTML+='<p><b>VISION:</b> Command received. AI connection is not configured yet.</p>';
+ input.value='';
+ box.scrollTop=box.scrollHeight;
+}
+function safe(s){
+ let d=document.createElement('div');
+ d.textContent=s;
+ return d.innerHTML;
+}
+function listen(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){alert('Speech recognition is not supported in this browser.');return;}
+ const r=new Speech();
+ r.lang='en-IN';
+ r.onresult=e=>{
+ document.getElementById('command').value=e.results[0][0].transcript;
+ };
+ r.onerror=()=>alert('Microphone unavailable. Check browser permissions.');
+ r.start();
+}
+</script>
+</body>
+</html>
+
