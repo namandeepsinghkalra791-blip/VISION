@@ -1,74 +1,534 @@
-BUILD VISION DASHBOARD
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#020817">
-<title>V.I.S.I.O.N.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISION | V.I.S.I.O.N</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#020817;color:#eafaff;font-family:Arial,sans-serif;text-align:center;padding:25px 18px}
-h1{letter-spacing:7px;color:#75eaff}
-.status{color:#54e9bb;font-size:12px;letter-spacing:3px}
-.orb{width:190px;height:190px;border-radius:50%;margin:55px auto 30px;background:radial-gradient(circle at 35% 30%,white,#63eaff 12%,#1685ff 48%,#061c50 80%);box-shadow:0 0 35px #19aaff,0 0 90px #087aff;animation:pulse 2s infinite}
-@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 60px #39dfff,0 0 120px #087aff}}
-h2{letter-spacing:5px;font-size:30px}
-.panel{background:#081a30;border:1px solid #17466b;border-radius:18px;padding:18px;margin-top:25px;text-align:left}
-#messages{height:170px;overflow:auto;color:#bdeaff;font-size:14px}
-input{width:100%;padding:16px;border:1px solid #245579;border-radius:12px;background:#061326;color:white;font-size:16px}
-button{border:0;border-radius:12px;padding:15px;background:#087de5;color:white;font-weight:bold;font-size:15px;margin-top:12px}
-.controls{display:flex;gap:10px}
-.controls button{flex:1}
-.small{color:#7699b7;font-size:11px;text-align:center;margin-top:25px}
+:root {
+  --blue: #00c8ff;
+  --cyan: #65efff;
+  --bg: #030914;
+  --panel: rgba(5, 25, 48, .78);
+  --border: rgba(0, 200, 255, .27);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #092849 0%, #030914 65%, #01040a 100%);
+  color: #e9faff;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  background-image:
+    linear-gradient(rgba(0,200,255,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,255,.12) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+button {
+  cursor: pointer;
+  color: var(--cyan);
+  background: rgba(0, 150, 220, .09);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  background: rgba(0, 200, 255, .2);
+  box-shadow: 0 0 18px #00c8ff55;
+}
+
+#intro {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background: radial-gradient(circle, #092b4c, #020711 70%);
+}
+
+.logo-ring {
+  width: 155px;
+  height: 155px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 25px #00c8ff77, inset 0 0 30px #00c8ff22;
+  animation: pulse 2.5s infinite;
+}
+
+.logo-ring svg { width: 90px; }
+
+.brand {
+  font-size: clamp(42px, 10vw, 76px);
+  letter-spacing: 12px;
+  margin: 24px 0 5px;
+  color: white;
+  text-shadow: 0 0 24px var(--blue);
+}
+
+.subtitle {
+  letter-spacing: 8px;
+  color: var(--cyan);
+  font-size: 13px;
+}
+
+#activate {
+  margin-top: 38px;
+  padding: 17px 30px;
+  background: #0076aa;
+  color: white;
+  border-radius: 30px;
+  box-shadow: 0 0 25px #00c8ff66;
+}
+
+#app { display: none; padding: 20px; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+
+header h1 {
+  margin: 0;
+  letter-spacing: 7px;
+  text-shadow: 0 0 15px var(--blue);
+}
+
+.status { color: var(--cyan); font-size: 12px; }
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.5fr) minmax(180px, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 0 20px #001e3855;
+  min-width: 0;
+}
+
+.panel h3 {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  margin-top: 0;
+}
+
+.info {
+  color: #9bc9dc;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.core-area {
+  min-height: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.core {
+  width: 190px;
+  height: 190px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 25px #00c8ff66, inset 0 0 35px #00c8ff33;
+  animation: pulse 3s infinite;
+}
+
+.core svg { width: 105px; }
+
+.core-label {
+  margin-top: 25px;
+  color: var(--cyan);
+  letter-spacing: 5px;
+  font-size: 14px;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); box-shadow: 0 0 18px #00c8ff55; }
+  50% { transform: scale(1.045); box-shadow: 0 0 42px #00c8ffaa; }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#camera {
+  width: 100%;
+  border-radius: 10px;
+  background: #010711;
+  min-height: 130px;
+  object-fit: cover;
+}
+
+.console {
+  margin-top: 18px;
+  min-height: 120px;
+  max-height: 180px;
+  overflow-y: auto;
+  color: #8deaff;
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#commandInput {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #061525;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  color: #537d94;
+  font-size: 11px;
+  padding: 24px;
+}
+
+@media(max-width: 760px) {
+  .dashboard { grid-template-columns: 1fr; }
+  .core-area { min-height: 270px; }
+  header h1 { font-size: 22px; }
+}
 </style>
 </head>
+
 <body>
-<h1>V.I.S.I.O.N.</h1>
-<div class="status">● SYSTEM INTERFACE ONLINE</div>
-<div class="orb" id="orb"></div>
-<h2>VISION</h2>
-<p>VIRTUAL INTELLIGENCE SYSTEM</p>
 
-<div class="panel">
-<strong>COMMAND CONSOLE</strong>
-<div id="messages">VISION interface ready. Awaiting command.</div>
-<input id="command" placeholder="Type your command...">
-<div class="controls">
-<button onclick="send()">SEND</button>
-<button onclick="listen()">🎙 SPEAK</button>
-</div>
-</div>
+<section id="intro">
+  <div class="logo-ring">
+    <svg viewBox="0 0 100 100" fill="none">
+      <path d="M15 20 L50 83 L85 20" stroke="#65efff"
+        stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M34 55 L50 27 L66 55" stroke="#ffffff"
+        stroke-width="3" fill="none"/>
+    </svg>
+  </div>
 
-<p class="small">VOICE INTERFACE DEMO · AI CONNECTION PENDING</p>
+  <h1 class="brand">VISION</h1>
+  <div class="subtitle">V.I.S.I.O.N</div>
+  <p class="info">VOICE INTERFACE SYSTEM</p>
+  <button id="activate">ACTIVATE VISION</button>
+  <p class="info" id="introStatus">SYSTEM STANDBY</p>
+</section>
+
+<main id="app">
+
+<header>
+  <div>
+    <h1>VISION</h1>
+    <div class="subtitle">V.I.S.I.O.N</div>
+  </div>
+  <div>
+    <div class="status" id="systemStatus">● SYSTEM ONLINE</div>
+    <div class="info" id="clock">--:--:--</div>
+  </div>
+</header>
+
+<section class="dashboard">
+
+  <div class="panel">
+    <h3>SYSTEM OVERVIEW</h3>
+    <div class="info">
+      CORE STATUS: <span id="coreStatus">ONLINE</span><br>
+      VOICE: <span id="voiceStatus">READY</span><br>
+      MICROPHONE: <span id="micStatus">OFF</span><br>
+      CAMERA: <span id="cameraStatus">OFF</span><br>
+      FACE DETECTION: <span id="faceStatus">NOT CONNECTED</span><br>
+      GESTURE CONTROL: <span id="gestureStatus">NOT CONNECTED</span><br>
+      AI BRAIN: <span id="aiStatus">AWAITING SERVER</span>
+    </div>
+    <div class="controls">
+      <button onclick="startListening()">VOICE ON</button>
+      <button onclick="stopListening()">VOICE OFF</button>
+    </div>
+  </div>
+
+  <div class="panel core-area">
+    <div class="core">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M15 20 L50 83 L85 20" stroke="#65efff"
+          stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M34 55 L50 27 L66 55" stroke="#ffffff"
+          stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="core-label">V.I.S.I.O.N CORE</div>
+    <p class="info" id="assistantMessage">Awaiting your command...</p>
+  </div>
+
+  <div class="panel">
+    <h3>VISION CAMERA</h3>
+    <video id="camera" autoplay muted playsinline></video>
+    <div class="controls">
+      <button onclick="startCamera()">CAMERA ON</button>
+      <button onclick="stopCamera()">CAMERA OFF</button>
+    </div>
+    <p class="info">Local camera preview. Face and gesture processing will be connected later.</p>
+  </div>
+
+</section>
+
+<section class="panel" style="margin-top:16px">
+  <h3>COMMAND CENTER</h3>
+  <input id="commandInput" placeholder="Type a command in English..." />
+  <div class="controls">
+    <button onclick="sendCommand()">SEND COMMAND</button>
+    <button onclick="startListening()">SPEAK</button>
+    <button onclick="testClap()">CLAP TEST</button>
+  </div>
+  <div class="console" id="console">VISION SYSTEM INITIALIZED.
+Awaiting commands...</div>
+</section>
+
+<footer>VISION • V.I.S.I.O.N • PERSONAL VOICE INTERFACE</footer>
+
+</main>
 
 <script>
-function send(){
- let input=document.getElementById('command');
- let msg=input.value.trim();
- if(!msg)return;
- let box=document.getElementById('messages');
- box.innerHTML+='<p><b>YOU:</b> '+safe(msg)+'</p>';
- box.innerHTML+='<p><b>VISION:</b> Command received. AI connection is not configured yet.</p>';
- input.value='';
- box.scrollTop=box.scrollHeight;
+const $ = id => document.getElementById(id);
+
+let cameraStream = null;
+let clapActive = false;
+let audioContext = null;
+let clapTimer = null;
+let recognition = null;
+let listening = false;
+
+function log(message) {
+  const box = $("console");
+  const time = new Date().toLocaleTimeString();
+  box.textContent += "\n[" + time + "] " + message;
+  box.scrollTop = box.scrollHeight;
 }
-function safe(s){
- let d=document.createElement('div');
- d.textContent=s;
- return d.innerHTML;
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    log("Speech output is not supported by this browser.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "pa-IN";
+  utterance.rate = 0.92;
+  speechSynthesis.speak(utterance);
 }
-function listen(){
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){alert('Speech recognition is not supported in this browser.');return;}
- const r=new Speech();
- r.lang='en-IN';
- r.onresult=e=>{
- document.getElementById('command').value=e.results[0][0].transcript;
- };
- r.onerror=()=>alert('Microphone unavailable. Check browser permissions.');
- r.start();
+
+function updateClock() {
+  $("clock").textContent = new Date().toLocaleString();
 }
+setInterval(updateClock, 1000);
+updateClock();
+
+async function activateVision() {
+  $("introStatus").textContent = "REQUESTING MICROPHONE...";
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    stream.getTracks().forEach(track => track.stop());
+    $("micStatus").textContent = "PERMISSION GRANTED";
+    $("intro").style.display = "none";
+    $("app").style.display = "block";
+    log("VISION dashboard activated.");
+    speak("Sat Sri Akal. VISION online.");
+    startClapDetection();
+  } catch(error) {
+    $("introStatus").textContent = "MICROPHONE PERMISSION REQUIRED";
+    log("Microphone permission unavailable: " + error.message);
+  }
+}
+
+$("activate").addEventListener("click", activateVision);
+
+async function startClapDetection() {
+  if (clapActive) return;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const source = audioContext.createMediaStreamSource(stream);
+    const analyser = audioContext.createAnalyser();
+    analyser.fftSize = 512;
+    source.connect(analyser);
+
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    clapActive = true;
+    let lastClap = 0;
+
+    function detect() {
+      if (!clapActive) return;
+      analyser.getByteTimeDomainData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i++) {
+        const value = (data[i] - 128) / 128;
+        sum += value * value;
+      }
+      const volume = Math.sqrt(sum / data.length);
+      if (volume > 0.20 && Date.now() - lastClap > 1200) {
+        lastClap = Date.now();
+        log("Sound activation detected. VISION is online.");
+      }
+      requestAnimationFrame(detect);
+    }
+    detect();
+    $("micStatus").textContent = "LISTENING";
+    log("Clap sound monitor active while page is open.");
+  } catch(error) {
+    log("Clap activation unavailable: " + error.message);
+  }
+}
+
+function testClap() {
+  log("Clap test button received.");
+  speak("Clap activation system is ready for testing.");
+}
+
+function startListening() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    log("Speech recognition is not supported. Try Chrome on Windows.");
+    return;
+  }
+  if (listening) return;
+
+  recognition = new SpeechRecognition();
+  recognition.lang = "pa-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    listening = true;
+    $("voiceStatus").textContent = "LISTENING";
+    log("Voice recognition started.");
+  };
+
+  recognition.onresult = event => {
+    const command = event.results[0][0].transcript;
+    log("VOICE INPUT: " + command);
+    handleCommand(command);
+  };
+
+  recognition.onerror = event => {
+    log("Voice error: " + event.error);
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    $("voiceStatus").textContent = "READY";
+  };
+
+  recognition.start();
+}
+
+function stopListening() {
+  if (recognition) recognition.stop();
+  listening = false;
+  $("voiceStatus").textContent = "STOPPED";
+  log("Voice listening stopped.");
+}
+
+function handleCommand(command) {
+  const text = command.toLowerCase();
+  if (text.includes("time")) {
+    const answer = "The time is " + new Date().toLocaleTimeString();
+    speak(answer);
+    log(answer);
+  } else if (text.includes("dashboard") || text.includes("open")) {
+    speak("Dashboard is already open.");
+  } else if (text.includes("hello") || text.includes("sat sri akal")) {
+    speak("Sat Sri Akal. I am VISION.");
+  } else if (text.includes("stop listening")) {
+    stopListening();
+  } else {
+    speak("Command received. AI brain will be connected through the server.");
+    log("Command waiting for AI backend.");
+  }
+}
+
+function sendCommand() {
+  const input = $("commandInput");
+  const command = input.value.trim();
+  if (!command) return;
+  log("TEXT COMMAND: " + command);
+  handleCommand(command);
+  input.value = "";
+}
+
+$("commandInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") sendCommand();
+});
+
+async function startCamera() {
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" },
+      audio: false
+    });
+    $("camera").srcObject = cameraStream;
+    $("cameraStatus").textContent = "ACTIVE";
+    log("Camera preview started.");
+  } catch(error) {
+    log("Camera permission/error: " + error.message);
+  }
+}
+
+function stopCamera() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+  $("camera").srcObject = null;
+  $("cameraStatus").textContent = "OFF";
+  log("Camera stopped.");
+}
+
+window.addEventListener("beforeunload", () => {
+  stopCamera();
+  clapActive = false;
+});
 </script>
+
 </body>
 </html>
 
