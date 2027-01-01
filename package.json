@@ -1,0 +1,15 @@
+{
+  "name": "vision-local-assistant",
+  "version": "2.0.0",
+  "description": "VISION Free Local AI Assistant",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "openai": "^5.12.2"
+  }
+}
